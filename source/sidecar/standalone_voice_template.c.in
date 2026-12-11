@@ -1,0 +1,53 @@
+typedef void *HMODULE; typedef void *FARPROC; typedef void *HANDLE; typedef int BOOL; typedef unsigned int DWORD;
+__declspec(dllimport) HMODULE __stdcall LoadLibraryA(const char *);
+__declspec(dllimport) FARPROC __stdcall GetProcAddress(HMODULE,const char *);
+__declspec(dllimport) void __stdcall ExitProcess(unsigned int);
+__declspec(dllimport) BOOL __stdcall ReadFile(HANDLE,void*,DWORD,DWORD*,void*);
+__declspec(dllimport) BOOL __stdcall WriteFile(HANDLE,const void*,DWORD,DWORD*,void*);
+__declspec(dllimport) HANDLE __stdcall GetStdHandle(DWORD);
+__declspec(dllimport) BOOL __stdcall PeekNamedPipe(HANDLE,void*,DWORD,DWORD*,DWORD*,void*);
+typedef short (__cdecl *LOADFN)(void*,unsigned int,const char*,void*);
+typedef long long (__cdecl *TTBFN)(int,const char*,void*,unsigned int*,unsigned int,unsigned int,unsigned int,int,int,int,int,unsigned int,unsigned int);
+typedef short (__cdecl *PARAMFN)(int,int,int,int,unsigned int);
+typedef void (__cdecl *FREEFN)(unsigned int);
+typedef int (__cdecl *GETIDFN)(const char*);
+#define RS_MAGIC 0x31505352
+#define RS_READY 0xffffffff
+#define RS_ABORT 0xfffffffeu
+#define STDIN_HANDLE ((DWORD)-10)
+#define STDOUT_HANDLE ((DWORD)-11)
+static unsigned char buffer[65536];
+static BOOL readExact(HANDLE h,void *p,DWORD n){DWORD got=0;unsigned char *b=(unsigned char*)p;while(n){if(!ReadFile(h,b,n,&got,0)||!got)return 0;b+=got;n-=got;}return 1;}
+static BOOL writeExact(HANDLE h,const void *p,DWORD n){DWORD sent=0;const unsigned char *b=(const unsigned char*)p;while(n){if(!WriteFile(h,b,n,&sent,0)||!sent)return 0;b+=sent;n-=sent;}return 1;}
+static BOOL writeFrame(HANDLE h,DWORD n,const void *p){DWORD head[2]={RS_MAGIC,n};return writeExact(h,head,8)&&(n==0||writeExact(h,p,n));}
+static int pollAbort(HANDLE input){
+ DWORD avail=0;if(!PeekNamedPipe(input,0,0,0,&avail,0)||avail<16)return 0;
+ unsigned char probe[16];DWORD got=0;
+ if(!PeekNamedPipe(input,probe,16,&got,0,0)||got<16)return 0;
+ DWORD magic=(DWORD)(probe[0]|(probe[1]<<8)|(probe[2]<<16)|((DWORD)probe[3]<<24));
+ DWORD len=(DWORD)(probe[4]|(probe[5]<<8)|(probe[6]<<16)|((DWORD)probe[7]<<24));
+ if(magic==RS_MAGIC&&len==RS_ABORT){DWORD used=0;ReadFile(input,probe,16,&used,0);return 1;}
+ return 0;
+}
+void mainCRTStartup(void){
+ HANDLE input=GetStdHandle(STDIN_HANDLE),output=GetStdHandle(STDOUT_HANDLE);if(!input||!output)ExitProcess(5);
+ HMODULE dll=LoadLibraryA("C:\\rs\\engines\\vt_@@LOWER@@.dll");if(!dll)ExitProcess(10);
+ LOADFN load=(LOADFN)GetProcAddress(dll,"VT_LOADTTS_@@UPPER@@");TTBFN ttb=(TTBFN)GetProcAddress(dll,"VT_TextToBuffer_@@UPPER@@");
+ PARAMFN params=(PARAMFN)GetProcAddress(dll,"VT_SetPitchSpeedVolumePause_@@UPPER@@");FREEFN freefn=(FREEFN)GetProcAddress(dll,"VT_SetVerificationFree_@@UPPER@@");GETIDFN getid=(GETIDFN)GetProcAddress(dll,"VT_GetSpeakerID_@@UPPER@@");
+ if(!load||!ttb||!getid)ExitProcess(11);int speaker=getid("@@VOICE@@");if(speaker<0)ExitProcess(12);if(freefn)freefn(speaker);
+ short rc=load(0,(unsigned int)speaker,"C:\\rs\\payload\\",0);if(rc!=0)ExitProcess(20+(unsigned short)rc%100);if(freefn)freefn(speaker);
+ DWORD ready[2]={RS_MAGIC,RS_READY};if(!writeExact(output,ready,8))ExitProcess(31);
+ for(;;){DWORD req[4];if(!readExact(input,req,16))ExitProcess(0);if(req[0]!=RS_MAGIC)ExitProcess(32);if(req[1]==RS_READY)ExitProcess(0);
+  if(req[1]==RS_ABORT){if(!writeFrame(output,0,0))ExitProcess(36);continue;}
+  if(req[1]>1489)ExitProcess(33);
+  char text[1490];if(!readExact(input,text,req[1]))ExitProcess(34);text[req[1]]=0;if(params)params((int)req[2],(int)req[3],100,0,(unsigned int)speaker);
+  unsigned int length=0;long long result=ttb(0,text,buffer,&length,0,0,(unsigned int)speaker,-1,-1,-1,-1,0,0);int loops=0;
+  if(length){if(!writeFrame(output,length,buffer))ExitProcess(35);}
+  while(result==0&&length>0&&loops++<500){
+   if(pollAbort(input)){length=0;result=0;break;}
+   length=0;result=ttb(0,0,buffer,&length,1,0,(unsigned int)speaker,-1,-1,-1,-1,0,0);if(length){if(!writeFrame(output,length,buffer))ExitProcess(35);}}
+  // Exactly ONE terminator, whether the utterance finished or was aborted.
+  if(freefn)freefn(0);if(!writeFrame(output,0,0))ExitProcess(36);
+ }
+}
+void *memcpy(void *dst,const void *src,unsigned long long n){volatile unsigned char *d=(volatile unsigned char*)dst;const volatile unsigned char *s=(const unsigned char*)src;while(n--)*d++=*s++;return dst;}

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Auto Language Converter</string>
+    <string name="app_subtitle">متعدد اللغات التلقائي · أصوات بلا إنترنت لتحويل النص إلى كلام على أندرويد</string>
+    <string name="app_instructions">شغّل ReadSpeaker Port من الإعدادات، ثم من إخراج تحويل النص إلى كلام. نزّل حزم الأصوات من هنا أولًا؛ لا يُنزَّل أي صوت تلقائيًا.</string>
+    <string name="search_hint">ابحث عن صوت أو لغة أو منطقة</string>
+    <string name="share_trace">مشاركة سجل زمن الاستجابة</string>
+    <string name="status_preparing">جارٍ تجهيز المحرك، انتظر قليلًا.</string>
+    <string name="status_ready">%1$d صوتًا، منها %2$d منزَّل</string>
+    <string name="state_downloaded">تم التنزيل · جاهز دون إنترنت</string>
+    <string name="state_not_downloaded">لم يُنزَّل</string>
+    <string name="lang_heading">%1$s · %2$s</string>
+    <string name="cd_lang_heading">%1$s، %2$d صوتًا</string>
+    <string name="cd_row">%1$s، %2$s. %3$s</string>
+    <string name="cd_play">تشغيل عيّنة بصوت %1$s</string>
+    <string name="cd_download">تنزيل حزمة صوت %1$s</string>
+    <string name="cd_delete">حذف حزمة صوت %1$s</string>
+    <string name="dl_title">تنزيل حزمة الصوت</string>
+    <string name="dl_message">%1$s · %2$d%%</string>
+    <string name="dl_progress">%1$s، %2$d بالمئة</string>
+    <string name="dl_done">تم تنزيل %1$s</string>
+    <string name="dl_cancelled">أُلغي التنزيل</string>
+    <string name="dl_failed">فشل التنزيل</string>
+    <string name="dl_failed_msg">تعذّر تنزيل حزمة الصوت.</string>
+    <string name="del_title">حذف حزمة الصوت؟</string>
+    <string name="del_message">هل تريد حذف ملفات صوت %1$s المنزَّلة؟ يمكنك تنزيلها مرة أخرى لاحقًا.</string>
+    <string name="del_confirm">حذف</string>
+    <string name="del_done">تم حذف %1$s</string>
+    <string name="del_failed">فشل الحذف: %1$s</string>
+    <string name="cancel">إلغاء</string>
+    <string name="ok">حسنًا</string>
+    <string name="sample_playing">جارٍ تشغيل عيّنة بصوت %1$s</string>
+    <string name="sample_played">تم تشغيل العيّنة: %1$s</string>
+    <string name="sample_failed">فشل تشغيل العيّنة: %1$s</string>
+    <string name="sample_no_audio">لم يصل صوت من هذا الصوت.</string>
+    <string name="sample_unsupported">لا توجد عيّنة لـ %1$s بعد: هذا الصوت يحتاج ترميز نص غير متوفر في هذه النسخة.</string>
+    <string name="trace_none">لا يوجد سجل بعد. تحدّث بعنصرين باستخدام TalkBack ثم حاول مرة أخرى.</string>
+    <string name="trace_read_failed">تعذّرت قراءة السجل: %1$s</string>
+    <string name="trace_subject">سجل زمن استجابة ReadSpeaker</string>
+    <string name="trace_chooser">مشاركة سجل زمن الاستجابة</string>
+    <string name="trace_no_app">لا يوجد تطبيق للمشاركة معه</string>
+    <string name="no_voices">لا توجد أصوات في القائمة.</string>
+    <string name="no_match">لا توجد أصوات تطابق بحثك.</string>
+    <string name="runtime_error">خطأ في تهيئة المحرك: %1$s</string>
+</resources>

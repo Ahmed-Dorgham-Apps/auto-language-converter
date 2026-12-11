@@ -1,0 +1,52 @@
+Auto Language Converter (ReadSpeaker Android port) - source snapshot for version 0.47
+==============================================================================
+
+What is here
+  app/          the Android project (Java UI, TTS service, manifest, resources)
+  app/src/main/cpp/native_tts.c    the JNI bridge that drives the Wine voice worker
+  app/src/main/assets/port_catalog.json   the voice catalogue (114 voices, 50 languages)
+  sidecar/      the scripts used to build the standalone Wine runtime and the voice hosts
+
+What is NOT here, because it is prebuilt binary output rather than source
+  app/src/main/jniLibs/arm64-v8a/*.so       246 MB of Wine libraries, Windows system
+                                            DLLs (PE, arm64), the 114 voice hosts and
+                                            their workers, and librstts.so
+  app/src/main/assets/standalone-runtime.zip  the Wine prefix and share/wine data
+
+Both are needed to produce an installable APK. They are attached to the release as
+ReadSpeakerPort-src-original.zip, which is the project exactly as it was handed over,
+with every file in place.
+
+How this build was made
+  Java 17, Gradle 8.9, Android SDK platform 34, build-tools 34.0.0.
+
+  gradle assembleRelease -x lintVitalRelease \
+    -Pandroid.aapt2FromMavenOverride=$ANDROID_HOME/build-tools/34.0.0/aapt2
+
+  Two notes on that command:
+  - gradle.properties carries android.aapt2FromMavenOverride pointing at a Termux path
+    (/data/data/com.termux/...), which only exists on the phone it was built on, so the
+    path is overridden on the command line.
+  - release lint fails the build with "ExpiredTargetSdkVersion" because targetSdk is 28.
+    That is a Play Store policy check; the build skips it for sideloading.
+
+  The result is unsigned. Sign it with your own key, for example:
+    zipalign -p -f 4 app-release-unsigned.apk aligned.apk
+    apksigner sign --ks your.jks --out AutoLanguageConverter-0.47-arm64.apk aligned.apk
+
+What changed in 0.47 compared with the source as handed over
+  app/src/main/java/.../MainActivity.java   rewritten: one section per language with
+                                            headings, play/download per voice, spoken
+                                            descriptions, announcements, debounced
+                                            search, in-place row updates
+  app/src/main/java/.../SampleTexts.java    new: a sample sentence per language, in that
+                                            language, naming the voice
+  app/src/main/res/values/strings.xml       expanded
+  app/src/main/res/values-ar/strings.xml    new: Arabic interface
+  app/src/main/AndroidManifest.xml          app label only
+  app/build.gradle                          versionCode 47, versionName 0.47-langs
+  app/src/main/java/.../StandaloneRuntime.java  text encoding for 4 voice code pages
+                                                (57002, 57003, 28604)
+
+Nothing else was touched: native_tts.c, librstts.so, every other library, the assets,
+the TTS service and the two helper activities are unchanged.

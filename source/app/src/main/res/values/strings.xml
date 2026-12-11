@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Auto Language Converter</string>
+    <string name="app_subtitle">Multi-Language Converter · offline voices for Android text-to-speech</string>
+    <string name="app_instructions">Turn on ReadSpeaker Port in Settings, then Text-to-speech output. Download voice packs here first; nothing is downloaded automatically.</string>
+    <string name="search_hint">Search voice, language, or locale</string>
+    <string name="share_trace">Share latency trace</string>
+    <string name="status_preparing">Preparing the engine, please wait.</string>
+    <string name="status_ready">%1$d voices, %2$d downloaded</string>
+    <string name="state_downloaded">Downloaded · ready offline</string>
+    <string name="state_not_downloaded">Not downloaded</string>
+    <string name="lang_heading">%1$s · %2$s</string>
+    <string name="cd_lang_heading">%1$s, %2$d voices</string>
+    <string name="cd_row">%1$s, %2$s. %3$s</string>
+    <string name="cd_play">Play a sample with %1$s</string>
+    <string name="cd_download">Download the %1$s voice pack</string>
+    <string name="cd_delete">Delete the %1$s voice pack</string>
+    <string name="dl_title">Downloading voice pack</string>
+    <string name="dl_message">%1$s · %2$d%%</string>
+    <string name="dl_progress">%1$s, %2$d percent</string>
+    <string name="dl_done">%1$s downloaded</string>
+    <string name="dl_cancelled">Download cancelled</string>
+    <string name="dl_failed">Download failed</string>
+    <string name="dl_failed_msg">Could not download the voice pack.</string>
+    <string name="del_title">Delete voice pack?</string>
+    <string name="del_message">Remove the downloaded %1$s voice files? You can download it again later.</string>
+    <string name="del_confirm">Delete</string>
+    <string name="del_done">%1$s deleted</string>
+    <string name="del_failed">Delete failed: %1$s</string>
+    <string name="cancel">Cancel</string>
+    <string name="ok">OK</string>
+    <string name="sample_playing">Playing a sample with %1$s</string>
+    <string name="sample_played">Sample played: %1$s</string>
+    <string name="sample_failed">Sample failed: %1$s</string>
+    <string name="sample_no_audio">No audio came back from this voice.</string>
+    <string name="sample_unsupported">No sample available for %1$s yet: this voice needs a text encoding this build cannot produce.</string>
+    <string name="trace_none">No trace yet. Speak a few items with TalkBack first, then try again.</string>
+    <string name="trace_read_failed">Trace read failed: %1$s</string>
+    <string name="trace_subject">ReadSpeaker latency trace</string>
+    <string name="trace_chooser">Share latency trace</string>
+    <string name="trace_no_app">No app to share with</string>
+    <string name="no_voices">No voices in the catalogue.</string>
+    <string name="no_match">No voices match your search.</string>
+    <string name="runtime_error">Runtime setup error: %1$s</string>
+</resources>

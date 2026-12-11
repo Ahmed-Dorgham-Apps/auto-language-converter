@@ -1,0 +1,23 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'org.planetblindtech.readspeakerport'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'com.rs.port'
+        minSdk 23
+        targetSdk 28
+        versionCode 47
+        versionName '0.47-langs'
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    packaging {
+        jniLibs {
+            useLegacyPackaging = true
+            keepDebugSymbols += ["**/*.so"]
+        }
+    }
+}
